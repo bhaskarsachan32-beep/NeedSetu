@@ -1,0 +1,921 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeedSetu | Every Need. One Connect.</title>
+
+<style>
+:root {
+  --navy: #082d5d;
+  --teal: #08a6a5;
+  --yellow: #ffd329;
+  --light: #f3f8fc;
+  --white: #fff;
+  --text: #24364b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--light);
+  color: var(--text);
+}
+
+header {
+  background: white;
+  padding: 15px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px #0001;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.logo span { color: var(--teal); }
+
+nav {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: bold;
+}
+
+button, .btn {
+  background: var(--navy);
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+button:hover, .btn:hover { opacity: .85; }
+
+.hero {
+  padding: 75px 7%;
+  background: linear-gradient(120deg,#dffafa,#e9f2ff);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+}
+
+.hero-content { max-width: 650px; }
+
+.hero h1 {
+  font-size: clamp(40px,6vw,65px);
+  color: var(--navy);
+  margin: 15px 0;
+}
+
+.hero h1 span { color: var(--teal); }
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #53677e;
+}
+
+.hero-image {
+  max-width: 430px;
+  width: 100%;
+  border-radius: 18px;
+}
+
+.section {
+  padding: 65px 7%;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.heading h2 {
+  color: var(--navy);
+  font-size: 36px;
+  margin: 10px;
+}
+
+.heading p { color: #718096; }
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #0000000d;
+  transition: .3s;
+  border: 1px solid #e6edf3;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card .icon { font-size: 40px; }
+
+.card h3 {
+  color: var(--navy);
+  margin: 12px 0;
+}
+
+.card p {
+  color: #718096;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.card button { background: var(--teal); }
+
+.booking {
+  background: white;
+  max-width: 850px;
+  margin: auto;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px #0001;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5e0e9;
+  border-radius: 7px;
+  margin: 8px 0 15px;
+  font-size: 15px;
+}
+
+textarea { min-height: 100px; }
+
+label { font-weight: bold; color: var(--navy); }
+
+.full { grid-column: 1/-1; }
+
+.booking button { width: 100%; background: var(--teal); }
+
+.dashboard {
+  background: #eaf7f7;
+}
+
+.panel {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin: 15px auto;
+  max-width: 1000px;
+}
+
+.panel h3 {
+  color: var(--navy);
+  margin-bottom: 15px;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+
+th, td {
+  padding: 13px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+th { background: var(--navy); color: white; }
+
+.status {
+  padding: 6px 10px;
+  background: #e0f7ed;
+  color: #087c52;
+  border-radius: 20px;
+}
+
+.contact {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+
+.contact h2 { margin-bottom: 20px; }
+
+.contact p {
+  line-height: 2;
+  font-size: 17px;
+}
+
+footer {
+  text-align: center;
+  background: #061e40;
+  color: white;
+  padding: 25px;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #16bd5b;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 35px;
+  text-decoration: none;
+  font-weight: bold;
+  z-index: 200;
+}
+
+.message {
+  padding: 15px;
+  background: #e2f7ed;
+  color: #087c52;
+  border-radius: 8px;
+  margin: 15px 0;
+  display: none;
+}
+
+@media(max-width:800px) {
+  .hero { flex-direction: column; text-align: center; }
+  .services { grid-template-columns: repeat(2,1fr); }
+  nav { gap: 10px; font-size: 12px; }
+}
+
+@media(max-width:550px) {
+  header { flex-direction: column; gap: 12px; }
+  nav { flex-wrap: wrap; justify-content: center; }
+  .services { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+  .hero { padding: 45px 5%; }
+  .section { padding: 45px 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Need<span>Setu</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#booking">Booking</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h4>SMART SOLUTION FOR A BETTER LIFE</h4>
+
+    <h1>Every Need.<br>
+      <span>One Connect.</span>
+    </h1>
+
+    <p>
+      Welcome to NeedSetu. Your trusted platform for
+      solar services, electrical services, AC repair,
+      plumbing, products and second-hand vehicles.
+      Serving customers across Uttar Pradesh.
+    </p>
+
+    <br>
+
+    <a href="#services" class="btn">Explore Services</a>
+    <a href="#booking" class="btn"
+       style="background:var(--yellow);color:#082d5d">
+       Book Now
+    </a>
+  </div>
+
+  <img class="hero-image"
+       src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+       alt="Modern building">
+</section>
+
+<!-- SERVICES -->
+
+<section class="section" id="services">
+
+  <div class="heading">
+    <h2>Our Services</h2>
+    <p>All your needs, available at one place.</p>
+  </div>
+
+  <div class="services" id="serviceCards"></div>
+
+</section>
+
+<!-- BOOKING -->
+
+<section class="section" id="booking">
+
+  <div class="heading">
+    <h2>Book Your Service</h2>
+    <p>Fill in your details to submit a booking request.</p>
+  </div>
+
+  <div class="booking">
+
+    <div class="message" id="bookingMessage"></div>
+
+    <form id="bookingForm">
+
+      <div class="form-grid">
+
+        <div>
+          <label>Customer Name *</label>
+          <input name="name" required>
+        </div>
+
+        <div>
+          <label>Mobile Number *</label>
+          <input name="phone" required type="tel">
+        </div>
+
+        <div>
+          <label>Email</label>
+          <input name="email" type="email">
+        </div>
+
+        <div>
+          <label>Select Service *</label>
+          <select name="service" id="serviceSelect" required>
+            <option value="">Choose Service</option>
+          </select>
+        </div>
+
+        <div>
+          <label>State</label>
+          <input value="Uttar Pradesh" readonly>
+        </div>
+
+        <div>
+          <label>City / District *</label>
+          <input name="city" required>
+        </div>
+
+        <div class="full">
+          <label>Full Address *</label>
+          <textarea name="address" required></textarea>
+        </div>
+
+        <div>
+          <label>Preferred Date</label>
+          <input name="date" type="date">
+        </div>
+
+        <div>
+          <label>Payment Method *</label>
+          <select name="payment" required>
+            <option value="">Select Payment</option>
+            <option>Online</option>
+            <option>Cash</option>
+          </select>
+        </div>
+
+        <div class="full">
+          <label>Describe Your Requirement</label>
+          <textarea name="details"></textarea>
+        </div>
+
+      </div>
+
+      <button type="submit">Submit Booking</button>
+
+    </form>
+
+  </div>
+
+</section>
+
+<!-- TRACK BOOKING -->
+
+<section class="section">
+  <div class="heading">
+    <h2>Track Your Booking</h2>
+    <p>Enter your booking ID and mobile number.</p>
+  </div>
+
+  <div class="booking">
+    <input id="trackId" placeholder="Booking ID">
+    <input id="trackPhone" placeholder="Mobile Number">
+    <button onclick="trackBooking()">Track Booking</button>
+    <div class="message" id="trackMessage"></div>
+  </div>
+</section>
+
+<!-- CUSTOMER DASHBOARD -->
+
+<section class="section dashboard" id="dashboard">
+
+  <div class="heading">
+    <h2>Customer Dashboard</h2>
+    <p>Check your booking details and status.</p>
+  </div>
+
+  <div class="panel">
+    <h3>My Bookings</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Service</th>
+            <th>City</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="customerBookings"></tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<!-- PROVIDER REGISTRATION -->
+
+<section class="section" id="providers">
+
+  <div class="heading">
+    <h2>Become a Service Partner</h2>
+    <p>Join the NeedSetu service provider network.</p>
+  </div>
+
+  <div class="booking">
+    <div class="message" id="providerMessage"></div>
+
+    <form id="providerForm">
+
+      <label>Full Name</label>
+      <input name="name" required>
+
+      <label>Mobile Number</label>
+      <input name="phone" required>
+
+      <label>City / District</label>
+      <input name="city" required>
+
+      <label>Service Category</label>
+      <select name="service" id="providerService" required></select>
+
+      <label>Experience</label>
+      <textarea name="experience"></textarea>
+
+      <button type="submit">Register as Partner</button>
+
+    </form>
+  </div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+
+<section class="section dashboard" id="admin">
+
+  <div class="heading">
+    <h2>Admin Dashboard</h2>
+    <p>Demo management view for website testing.</p>
+  </div>
+
+  <div class="panel">
+    <h3>All Bookings</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Service</th>
+            <th>Provider</th>
+            <th>Status</th>
+            <th>Update</th>
+          </tr>
+        </thead>
+        <tbody id="adminBookings"></tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section contact" id="contact">
+
+  <h2>Contact NeedSetu</h2>
+
+  <p>Founder & Business Manager: Anubhav Sachan</p>
+  <p>Phone: 6392692839</p>
+  <p>Email: sachana703@gmail.com</p>
+  <p>Service Area: All Uttar Pradesh</p>
+  <p>Payment: Online and Cash</p>
+
+  <br>
+
+  <a class="btn" href="tel:6392692839">Call Now</a>
+
+  <a class="btn"
+     href="https://wa.me/916392692839"
+     style="background:#16bd5b">
+     WhatsApp
+  </a>
+
+</section>
+
+<footer>
+  <h3>NeedSetu</h3>
+  <p>Every Need. One Connect.</p>
+  <p>© 2026 NeedSetu. All Rights Reserved.</p>
+</footer>
+
+<a class="whatsapp"
+   href="https://wa.me/916392692839">
+   WhatsApp Us
+</a>
+
+<script>
+
+// SERVICE DATA
+
+const services = [
+  {
+    icon:"☀️",
+    name:"Solar Services",
+    desc:"Solar installation, maintenance and repair."
+  },
+  {
+    icon:"🔌",
+    name:"Electrical Services",
+    desc:"Wiring, electrical repair and installation."
+  },
+  {
+    icon:"❄️",
+    name:"AC & Fridge",
+    desc:"AC and refrigerator sales, service and repair."
+  },
+  {
+    icon:"🚰",
+    name:"Home Services",
+    desc:"Plumbing and general home maintenance."
+  },
+  {
+    icon:"💡",
+    name:"Products",
+    desc:"Electrical, solar and daily-use products."
+  },
+  {
+    icon:"🏍️",
+    name:"Second-hand Bike / Car",
+    desc:"Buy, sell and exchange used vehicles."
+  }
+];
+
+// DEMO PROVIDER DATA
+// Replace with verified providers from the backend.
+
+let providers = JSON.parse(
+  localStorage.getItem("needsetuProviders") || "null"
+) || [
+  {
+    name:"Demo Solar Technician",
+    city:"Kanpur",
+    service:"Solar Services",
+    available:true
+  },
+  {
+    name:"Demo Electrician",
+    city:"Lucknow",
+    service:"Electrical Services",
+    available:true
+  },
+  {
+    name:"Demo AC Technician",
+    city:"Kanpur",
+    service:"AC & Fridge",
+    available:true
+  }
+];
+
+let bookings = JSON.parse(
+  localStorage.getItem("needsetuBookings") || "[]"
+);
+
+function saveData() {
+  localStorage.setItem(
+    "needsetuBookings",
+    JSON.stringify(bookings)
+  );
+
+  localStorage.setItem(
+    "needsetuProviders",
+    JSON.stringify(providers)
+  );
+}
+
+// DISPLAY SERVICES
+
+const serviceCards = document.getElementById("serviceCards");
+const serviceSelect = document.getElementById("serviceSelect");
+const providerService = document.getElementById("providerService");
+
+services.forEach(service => {
+
+  serviceCards.innerHTML += `
+    <div class="card">
+      <div class="icon">${service.icon}</div>
+      <h3>${service.name}</h3>
+      <p>${service.desc}</p>
+      <button onclick="selectService('${service.name}')">
+        Book Service
+      </button>
+    </div>
+  `;
+
+  serviceSelect.innerHTML += `
+    <option value="${service.name}">
+      ${service.name}
+    </option>
+  `;
+
+  providerService.innerHTML += `
+    <option value="${service.name}">
+      ${service.name}
+    </option>
+  `;
+
+});
+
+function selectService(name) {
+  serviceSelect.value = name;
+  document.getElementById("booking").scrollIntoView();
+}
+
+// AUTOMATIC PROVIDER MATCHING DEMO
+
+function assignProvider(service, city) {
+
+  const matched = providers.find(provider =>
+
+    provider.service.toLowerCase() === service.toLowerCase() &&
+    provider.city.toLowerCase() === city.toLowerCase() &&
+    provider.available === true
+
+  );
+
+  return matched ? matched.name : "Admin Assistance Required";
+}
+
+// BOOKING SYSTEM
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const data = Object.fromEntries(
+    new FormData(this).entries()
+  );
+
+  const booking = {
+
+    id: "NS" + Date.now(),
+
+    name: data.name,
+    phone: data.phone,
+    email: data.email,
+
+    service: data.service,
+    city: data.city,
+    address: data.address,
+
+    date: data.date,
+    payment: data.payment,
+    details: data.details,
+
+    provider: assignProvider(
+      data.service,
+      data.city
+    ),
+
+    status: "New - Awaiting Confirmation"
+
+  };
+
+  bookings.push(booking);
+
+  saveData();
+
+  const message = document.getElementById("bookingMessage");
+
+  message.style.display = "block";
+
+  message.innerHTML = `
+    <b>Booking Submitted Successfully!</b><br>
+    Your Booking ID: ${booking.id}<br>
+    Provider: ${booking.provider}<br>
+    Status: ${booking.status}<br>
+    Save your Booking ID for tracking.
+  `;
+
+  this.reset();
+
+  updateDashboard();
+
+});
+
+// BOOKING TRACKING
+
+function trackBooking() {
+
+  const id = document.getElementById("trackId").value;
+  const phone = document.getElementById("trackPhone").value;
+
+  const booking = bookings.find(b =>
+    b.id === id && b.phone === phone
+  );
+
+  const message = document.getElementById("trackMessage");
+
+  message.style.display = "block";
+
+  if(booking) {
+
+    message.innerHTML = `
+      Booking ID: ${booking.id}<br>
+      Service: ${booking.service}<br>
+      City: ${booking.city}<br>
+      Provider: ${booking.provider}<br>
+      Status: ${booking.status}
+    `;
+
+  } else {
+
+    message.innerHTML =
+      "No booking found. Check your ID and phone number.";
+
+  }
+
+}
+
+// CUSTOMER DASHBOARD
+
+function updateDashboard() {
+
+  const customer = document.getElementById("customerBookings");
+
+  customer.innerHTML = "";
+
+  bookings.forEach(b => {
+
+    customer.innerHTML += `
+      <tr>
+        <td>${b.id}</td>
+        <td>${b.service}</td>
+        <td>${b.city}</td>
+        <td><span class="status">${b.status}</span></td>
+      </tr>
+    `;
+
+  });
+
+  updateAdmin();
+}
+
+// ADMIN DASHBOARD DEMO
+
+function updateAdmin() {
+
+  const admin = document.getElementById("adminBookings");
+
+  admin.innerHTML = "";
+
+  bookings.forEach((b,index) => {
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${b.id}</td>
+      <td>${b.name}</td>
+      <td>${b.service}</td>
+      <td>${b.provider}</td>
+      <td>${b.status}</td>
+    `;
+
+    const cell = document.createElement("td");
+    const select = document.createElement("select");
+
+    [
+      "New - Awaiting Confirmation",
+      "Confirmed",
+      "In Progress",
+      "Completed",
+      "Cancelled"
+    ].forEach(status => {
+
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status;
+
+      if(status === b.status) option.selected = true;
+
+      select.appendChild(option);
+
+    });
+
+    select.addEventListener("change", function() {
+
+      bookings[index].status = this.value;
+
+      saveData();
+      updateDashboard();
+
+    });
+
+    cell.appendChild(select);
+    row.appendChild(cell);
+    admin.appendChild(row);
+
+  });
+
+}
+
+// PROVIDER REGISTRATION DEMO
+
+document.getElementById("providerForm")
+.addEventListener("submit",function(e) {
+
+  e.preventDefault();
+
+  const data = Object.fromEntries(
+    new FormData(this).entries()
+  );
+
+  providers.push({
+
+    name:data.name,
+    phone:data.phone,
+    city:data.city,
+    service:data.service,
+    experience:data.experience,
+    available:true
+
+  });
+
+  saveData();
+
+  const message = document.getElementById("providerMessage");
+
+  message.style.display = "block";
+  message.textContent =
+    "Application saved in this browser's demo data. Admin verification is still required.";
+
+  this.reset();
+
+});
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>
